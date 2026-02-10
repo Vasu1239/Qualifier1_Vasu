@@ -159,13 +159,7 @@ app.post('/bfhl', async (req, res) => {
 
 
 
-const serverless = require("serverless-http");
-
-if (process.env.NODE_ENV !== "production") {
-    const PORT = process.env.PORT || 3011;
-    app.listen(PORT, () => {
-        console.log(`Server running on port ${PORT}`);
-    });
-}
-
-module.exports = serverless(app);
+const PORT = process.env.PORT || 3011;
+app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+});
